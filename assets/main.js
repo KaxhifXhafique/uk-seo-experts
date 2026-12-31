@@ -12,13 +12,12 @@
     if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
   });
 
-  // home: the header turns solid as soon as the page is scrolled
+  // the header gets a shadow as soon as the page is scrolled
   var top = document.querySelector('.top'), film = document.querySelector('.film');
+  var paint = function () { top.classList.toggle('solid', scrollY > 60); };
+  addEventListener('scroll', paint, { passive: true });
+  paint();
   if (film) {
-    var paint = function () { top.classList.toggle('solid', scrollY > 60); };
-    addEventListener('scroll', paint, { passive: true });
-    paint();
-
     // landmark film: a still picture first, the film after the page has loaded
     var vid = film.querySelector('video'), hold = film.querySelector('.hold'), name = film.querySelector('.spot-name');
     var spots = [].slice.call(film.querySelectorAll('[data-at]')), LEN = 3, wanted = !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData);
@@ -60,11 +59,31 @@
 
   // results page diagram
   var page1 = document.querySelector('.page1');
-  document.querySelectorAll('.toggle button').forEach(function (b, i, all) {
+  document.querySelectorAll('.toggle [data-show]').forEach(function (b, i, all) {
     b.addEventListener('click', function () {
       all.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       page1.dataset.show = b.dataset.show;
     });
+  });
+
+  // home: SEO or Google Ads prices, and the filter above our work
+  function choose(btns, fn) {
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        fn(b);
+      });
+    });
+  }
+  var sw = document.querySelectorAll('[data-plans] button');
+  if (sw.length) {
+    var showPlans = function (b) { document.querySelectorAll('#pricing .plans').forEach(function (p) { p.hidden = !p.classList.contains(b.dataset.p); }); };
+    choose(sw, showPlans);
+    showPlans(sw[0]);
+  }
+  choose(document.querySelectorAll('.filter button'), function (b) {
+    document.querySelector('.works').classList.toggle('some', !!b.dataset.f);
+    document.querySelectorAll('.job').forEach(function (j) { j.hidden = !!b.dataset.f && j.dataset.kind.split(' ').indexOf(b.dataset.f) < 0; });
   });
 
   // Google Ads budget calculator
