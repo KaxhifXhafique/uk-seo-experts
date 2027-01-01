@@ -460,3 +460,6 @@ fieldset{border:0;min-width:0}legend{padding:0}
 }
 @media (min-width:761px){.spots{padding-right:clamp(0px,calc(290px - (100vw - 1180px)/2),200px)}.spots .hold{order:-1}}
 @media (max-width:760px){.spots{padding-right:66px}}
+@media (min-width:761px){.spots{gap:14px}.spots button{font-size:.8125rem}.spots button span{font-size:.75rem}}
+@media (min-width:761px) and (max-width:1100px){.spots button:not(.hold):not([aria-current]){font-size:0}.spots button:not([aria-current]) span{display:none}.spots button[aria-current]{white-space:nowrap}}
+@media (min-width:761px) and (max-width:1100px){.film::before{background:linear-gradient(90deg,rgba(20,20,26,.86),rgba(20,20,26,.74) 62%,rgba(20,20,26,.25)),linear-gradient(0deg,rgba(20,20,26,.7),rgba(20,20,26,0) 34%)}}
